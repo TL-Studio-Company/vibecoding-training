@@ -29,9 +29,9 @@ if (typeof L === "undefined") {
 } else {
   const map = L.map("map", { zoomControl: false, scrollWheelZoom: false });
   L.control.zoom({ position: "topright" }).addTo(map);
-  const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const tiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    attribution: 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS User Community'
   }).addTo(map);
   tiles.on("tileerror", () => {
     error.textContent = "Some map tiles could not be loaded. Please check your connection.";
